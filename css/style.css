@@ -2871,3 +2871,6 @@ html { scroll-padding-top:140px; }
   .site-header nav.open .nav-item:not(.lang-item)>a[aria-current],
   .site-header nav.open .nav-item:not(.lang-item):has(.dropdown a[aria-current="page"])>a { color:#fffdf8; text-decoration-color:#cfa559; }
 }
+
+/* Property Care "Before we plan care" list: a centred 760px block (matching the note below) with left-aligned items. */
+#prepare-care .check-list { max-width:760px; margin:0 auto; text-align:left; }
