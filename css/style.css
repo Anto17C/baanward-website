@@ -2874,3 +2874,8 @@ html { scroll-padding-top:140px; }
 
 /* Property Care "Before we plan care" list: a centred 760px block (matching the note below) with left-aligned items. */
 #prepare-care .check-list { max-width:760px; margin:0 auto; text-align:left; }
+
+/* Long words in the small check cards (e.g. German "Verwaltungsinformationen") must not push the page wider than
+   the screen: hyphenate German, and let any other over-long word wrap rather than overflow. */
+.ab-checks-row li { overflow-wrap:break-word; }
+:lang(de) .ab-checks-row li { hyphens:auto; -webkit-hyphens:auto; }
