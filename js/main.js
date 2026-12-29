@@ -275,6 +275,7 @@ if (propertyTicker) {
   const copy = phrases.cloneNode(true);
   copy.classList.add('ticker-copy');
   copy.setAttribute('aria-hidden', 'true');
+  copy.querySelectorAll('a').forEach((link) => { link.tabIndex = -1; });
   let paused = false;
   const updateMotion = () => {
     copy.remove();

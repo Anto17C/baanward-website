@@ -3011,3 +3011,7 @@ html:has(.jump-links) { scroll-padding-top:calc(var(--header-height,125px) + 78p
 @media(min-width:801px) { html:has(.jump-links) .calc-result { top:calc(var(--header-height,125px) + 78px); } }
 @media(max-height:520px) { .jump-links { position:static; } }
 @media print { .jump-links { display:none; } }
+
+/* The questions on the top bar open the page that answers them. */
+.ticker-phrases a { display:inline-block; color:inherit; text-decoration:none; }
+.ticker-phrases a:hover,.ticker-phrases a:focus-visible { color:#e0bb94; text-decoration:underline; text-underline-offset:3px; }
