@@ -2879,3 +2879,119 @@ html { scroll-padding-top:140px; }
    the screen: hyphenate German, and let any other over-long word wrap rather than overflow. */
 .ab-checks-row li { overflow-wrap:break-word; }
 :lang(de) .ab-checks-row li { hyphens:auto; -webkit-hyphens:auto; }
+
+/* ---- Property Care, Property Inspection and Handover Inspection (30 December 2026). ---- */
+/* Two buttons in an inner-page hero: same distance and hero height as the single button. */
+.page-hero .button-row { display:flex; flex-wrap:wrap; align-items:center; gap:14px 16px; margin-top:24px; margin-bottom:-24px; }
+.page-hero .button-row .button { margin:0; }
+.page-hero .button.hero-second { background:rgba(16,32,24,.45); border:1px solid rgba(232,204,140,.75); color:#fffdf8; }
+.page-hero .button.hero-second:hover { background:rgba(16,32,24,.75); color:var(--gold-light); }
+@media(max-width:800px) { .page-hero .button-row { margin-bottom:0; } }
+.sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.ab-checks-row.cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.ab-checks-row li strong { color:var(--forest); }
+@media(max-width:620px) { .ab-checks-row.cols-3 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.section .package-grid+.ct-notes { margin-top:22px; }
+.package .card-number svg { width:20px; height:20px; }
+.sv-glass a.text-link.light { color:var(--gold-light); border-color:rgba(207,165,89,.6); }
+.center-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:14px 16px; margin-top:32px; }
+.button.outline { background:transparent; border:1px solid var(--forest); color:var(--forest); }
+.button.outline:hover { background:var(--forest); color:#fffdf8; }
+
+/* Packages: light card and brand-green Premium card, as on the price cards. */
+.plan-grid { display:grid; gap:22px; align-items:stretch; }
+.plan-grid.cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.plan-grid.cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.plan-card { display:flex; flex-direction:column; padding:36px 32px 32px; border:1px solid var(--card-line); border-radius:24px; background:#fffdf8; box-shadow:0 22px 44px -34px rgba(28,48,38,.5); transition:transform .3s ease,border-color .3s ease; }
+.plan-card:hover { transform:translateY(-4px); border-color:var(--ring); }
+.plan-card h3 { margin:0; font-family:Georgia,'Times New Roman',serif; font-size:1.75rem; font-weight:400; line-height:1.2; color:var(--forest); }
+.plan-card .plan-tag { margin:8px 0 0; padding-bottom:18px; border-bottom:1px solid var(--card-line); color:var(--clay); font-weight:600; }
+.plan-card>p:not(.plan-tag) { margin:18px 0 0; color:var(--muted); line-height:1.65; }
+.plan-card .check-list { margin:18px 0 0; }
+.plan-card .plan-for { margin-top:auto !important; padding-top:20px; font-style:italic; }
+.plan-card .button { margin-top:26px; align-self:flex-start; }
+.plan-card .price-lines { margin-bottom:auto; }
+.plan-card.is-dark { background:linear-gradient(160deg,#2b4436,#1d3026); border-color:rgba(207,165,89,.4); }
+.plan-card.is-dark h3 { color:#fffdf8; }
+.plan-card.is-dark .plan-tag { color:var(--gold-light); }
+.plan-card.is-dark>p:not(.plan-tag),.plan-card.is-dark .check-list li { color:#dbe1d3; }
+.plan-card.is-dark .check-list li { border-color:rgba(207,165,89,.22); }
+.plan-card.is-dark .check-list li::before { color:var(--gold-light); }
+.price-lines { width:100%; margin:20px 0 0; }
+.price-lines>div { display:flex; justify-content:space-between; align-items:baseline; gap:18px; padding:12px 0; border-bottom:1px solid var(--card-line); }
+.price-lines dt { color:var(--muted); font-size:.92rem; line-height:1.5; }
+.price-lines dd { margin:0; flex:none; color:var(--forest); font-weight:700; font-size:1.08rem; text-align:right; }
+.price-lines small { display:block; font-size:.74rem; font-weight:500; color:var(--muted); }
+.is-dark .price-lines dt,.is-dark .price-lines small { color:#cfd7c8; }
+.is-dark .price-lines dd { color:#fffdf8; }
+.visual-card .price-lines { margin:0 0 14px; }
+@media(max-width:1000px) { .plan-grid.cols-3 { grid-template-columns:1fr; } }
+@media(max-width:800px) { .plan-grid.cols-2 { grid-template-columns:1fr; } .plan-card { padding:28px 22px 26px; } }
+.plan-table thead th:not(:first-child),.plan-table td,.price-table thead th:not(:first-child),.price-table td { text-align:center; }
+.plan-table tbody th { width:40%; }
+.price-table td { color:var(--ink); font-weight:600; }
+.plan-table .yes { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--forest); color:var(--gold-light); font-size:.85rem; }
+.plan-table .no { color:#8b8f80; }
+@media(max-width:800px) {
+  .plan-table tbody th,.price-table tbody th { width:auto; }
+  .plan-table tbody tr,.price-table tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .price-table tbody tr { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .plan-table tbody th,.price-table tbody th { grid-column:1 / -1; }
+  .plan-table td,.price-table td { padding:6px 10px 12px; }
+}
+
+/* Inspection price calculator. */
+.calc { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr); gap:26px; align-items:start; }
+.calc-steps { display:grid; gap:18px; min-width:0; }
+.calc fieldset { min-width:0; margin:0; padding:24px 26px 26px; border:1px solid var(--card-line); border-radius:20px; background:#fffdf8; }
+.calc legend { float:left; width:100%; margin:0 0 18px; padding:0; font-family:Georgia,'Times New Roman',serif; font-size:1.25rem; color:var(--forest); }
+.calc legend+* { clear:both; }
+.calc legend span { display:inline-grid; place-items:center; width:36px; height:36px; margin-right:12px; border-radius:50%; background:var(--forest); color:var(--gold-light); font-size:.85rem; }
+.calc-options { display:grid; gap:12px; }
+.calc-options.cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.calc-options.cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.calc-options.cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.calc-option { position:relative; display:block; cursor:pointer; }
+.calc-option input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.calc-face { display:flex; flex-direction:column; align-items:center; gap:5px; height:100%; padding:16px 12px; border:1px solid var(--line); border-radius:14px; background:#faf8f2; text-align:center; transition:border-color .2s ease,background .2s ease,box-shadow .2s ease; }
+.calc-face svg { width:30px; height:30px; margin-bottom:4px; color:var(--gold-ink); }
+.calc-face strong { color:var(--forest); font-size:1rem; }
+.calc-face small { color:var(--muted); font-size:.82rem; line-height:1.5; }
+.calc-option:hover .calc-face { border-color:var(--gold); }
+.calc-option input:checked+.calc-face { border-color:var(--forest); background:var(--forest); box-shadow:0 0 0 2px var(--gold); }
+.calc-option input:checked+.calc-face strong { color:#fffdf8; }
+.calc-option input:checked+.calc-face small { color:#dbe1d3; }
+.calc-option input:checked+.calc-face svg { color:var(--gold-light); }
+.calc-option input:focus-visible+.calc-face { outline:3px solid var(--gold-ink); outline-offset:4px; }
+.calc-area { display:flex; align-items:center; gap:22px; }
+.calc-area input[type=range] { flex:1; min-width:0; height:28px; padding:0; accent-color:var(--forest); }
+.calc-number { display:flex; align-items:center; gap:8px; flex:none; color:var(--muted); font-weight:600; }
+.calc-number input { width:96px; padding:11px 12px; border:1px solid #a7ae9b; border-radius:12px; background:#fff; color:var(--ink); font:inherit; font-weight:700; text-align:right; }
+.calc select { width:100%; padding:13px 14px; border:1px solid #a7ae9b; border-radius:12px; background:#fff; color:var(--ink); font:inherit; }
+.calc-help { margin:12px 0 0; color:var(--muted); font-size:.88rem; }
+.calc-result { position:sticky; top:150px; padding:32px 28px 26px; border:1px solid rgba(207,165,89,.4); border-radius:24px; background:linear-gradient(160deg,#2b4436,#1d3026); color:#fffdf8; }
+.calc .calc-result .eyebrow { display:block; margin:0; color:var(--gold-light) !important; text-align:left; }
+.calc-total { margin:12px 0 6px; font-family:Georgia,'Times New Roman',serif; font-size:2.7rem; line-height:1.1; }
+.calc-total.is-text { font-size:1.9rem; }
+.calc-choice { margin:0; color:#dbe1d3; font-size:.95rem; }
+.calc-lines { margin:18px 0 0; border-top:1px solid rgba(207,165,89,.3); }
+.calc-lines div { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid rgba(207,165,89,.2); font-size:.92rem; }
+.calc-lines dt { color:#cfd7c8; }
+.calc-lines dd { margin:0; font-weight:600; text-align:right; }
+.calc-travel { margin:16px 0 20px; color:#dbe1d3; font-size:.9rem; line-height:1.6; }
+.calc-result .button { display:flex; justify-content:center; width:100%; }
+.calc-chat { display:block; margin-top:12px; padding:12px; border:1px solid rgba(232,204,140,.6); border-radius:999px; color:#fffdf8; font-size:.9rem; font-weight:600; text-align:center; text-decoration:none; }
+.calc-chat:hover { color:var(--gold-light); border-color:var(--gold-light); }
+.calc-result :focus-visible { outline:3px solid var(--gold-light); outline-offset:3px; }
+.calc-small { margin:14px 0 0; color:#cfd7c8; font-size:.8rem; line-height:1.55; text-align:center; }
+@media(max-width:1000px) { .calc { grid-template-columns:1fr; } .calc-result { position:static; } }
+@media(max-width:620px) {
+  .calc fieldset { padding:20px 16px 20px; }
+  .calc-options.cols-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .calc-options.cols-3,.calc-options.cols-2 { grid-template-columns:1fr; }
+  .calc-options.cols-3 .calc-face,.calc-options.cols-2 .calc-face { align-items:flex-start; text-align:left; padding:14px 16px; }
+}
+@media(prefers-reduced-motion:reduce) { .plan-card,.calc-face { transition:none; } .plan-card:hover { transform:none; } }
+
+/* Sample report: show the whole page on phones */
+@media(max-width:800px) { #report .visual-card.package .card-media { min-height:0; aspect-ratio:1/1; } }
