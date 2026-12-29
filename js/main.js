@@ -354,3 +354,39 @@ document.addEventListener('click', (event) => {
     link_url: href,
   });
 });
+
+// The On This Page bar stays under the header and marks the part being read.
+const jumpBar = document.querySelector('.jump-links');
+if (jumpBar) {
+  const header = document.querySelector('.site-header');
+  const row = jumpBar.querySelector('.container');
+  const parts = [...jumpBar.querySelectorAll('a[href*="#"]')]
+    .map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) }))
+    .filter((part) => part.target);
+  let current = null;
+  const mark = () => {
+    const line = jumpBar.getBoundingClientRect().bottom + 40;
+    let next = null;
+    let best = -Infinity;
+    // Nothing is marked until the bar has reached the header.
+    const stuck = !header || jumpBar.getBoundingClientRect().top <= header.offsetHeight + 20;
+    if (stuck) parts.forEach((part) => {
+      const { top } = part.target.getBoundingClientRect();
+      if (top <= line && top > best) { best = top; next = part; }
+    });
+    if (next === current) return;
+    current?.link.removeAttribute('aria-current');
+    current = next;
+    if (!current) return;
+    current.link.setAttribute('aria-current', 'true');
+    // Moves only the bar sideways, never the page.
+    row.scrollLeft = current.link.offsetLeft - row.offsetLeft - (row.clientWidth - current.link.offsetWidth) / 2;
+  };
+  const measure = () => {
+    document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+    mark();
+  };
+  if (header) new ResizeObserver(measure).observe(header);
+  window.addEventListener('scroll', mark, { passive: true });
+  measure();
+}

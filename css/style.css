@@ -2995,3 +2995,19 @@ html { scroll-padding-top:140px; }
 
 /* Sample report: show the whole page on phones */
 @media(max-width:800px) { #report .visual-card.package .card-media { min-height:0; aspect-ratio:1/1; } }
+
+/* On This Page bar stays under the header while scrolling. The header height comes from main.js. */
+.jump-links { position:sticky; top:var(--header-height,125px); z-index:30; box-shadow:0 6px 18px rgba(46,64,55,.06); }
+.jump-links .container { flex-wrap:nowrap; justify-content:safe center; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }
+.jump-links .container::-webkit-scrollbar { display:none; }
+.jump-links .container>* { flex:none; }
+.jump-links a[aria-current] { background:var(--forest); border-color:var(--forest); color:#fffdf8; }
+html:has(.jump-links) { scroll-padding-top:calc(var(--header-height,125px) + 78px); }
+@media(max-width:800px) {
+  .jump-links .container { padding-top:9px; padding-bottom:9px; }
+  .jump-label { display:none; }
+  html:has(.jump-links) { scroll-padding-top:calc(var(--header-height,117px) + 66px); }
+}
+@media(min-width:801px) { html:has(.jump-links) .calc-result { top:calc(var(--header-height,125px) + 78px); } }
+@media(max-height:520px) { .jump-links { position:static; } }
+@media print { .jump-links { display:none; } }
