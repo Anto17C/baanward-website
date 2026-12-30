@@ -2027,6 +2027,14 @@ input,select,textarea { background:#fff; }
   .service-grid .visual-card.service-card,.service-grid.svc-bento .visual-card.service-card { min-height:340px; }
   .service-grid.svc-bento .visual-card.service-card:first-child { min-height:380px; }
 }
+/* Links inside a sentence are underlined so they can be seen. */
+.inline-link { color:var(--forest); font-weight:500; text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:1.5px; text-underline-offset:3px; }
+.inline-link:hover { text-decoration-color:currentColor; }
+/* Six services: an even 3 x 2 block, two across on tablets and one on phones. */
+.service-grid.svc-six { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.service-grid.svc-six .visual-card.service-card { min-height:380px; }
+@media(max-width:1000px) { .service-grid.svc-six { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) { .service-grid.svc-six { grid-template-columns:1fr; } .service-grid.svc-six .visual-card.service-card { min-height:340px; } }
 @media(prefers-reduced-motion:reduce) { .service-grid .visual-card.service-card,.service-grid .visual-card.service-card .card-media img,.service-grid .visual-card.service-card .card-link { transition:none; } .service-grid .visual-card.service-card:hover { transform:none; } .service-grid .visual-card.service-card:hover .card-media img { transform:none; } }
 
 /* "Someone to speak to": four glass pillars beside the heading. */
