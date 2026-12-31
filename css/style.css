@@ -2648,6 +2648,7 @@ input,select,textarea { background:#fff; }
 .local-focus-card h3 { margin:0 0 16px; font-family:Georgia,'Times New Roman',serif; font-size:1.35rem; line-height:1.25; }
 .local-focus-card>p:not(.local-focus-need) { color:var(--muted); margin:0 0 24px; }
 .local-focus-link { margin-top:auto; font-size:13px; font-weight:600; color:var(--forest); }
+.local-focus-wide { grid-column:1 / -1; }
 .local-focus-card:only-child { grid-column:1 / -1; max-width:900px; width:100%; justify-self:center; }
 .page-hero a.text-link[href="#focused-services"] { color:var(--gold-light); margin-top:20px; }
 @media(max-width:700px) { .local-focus-grid { grid-template-columns:1fr; } .local-focus-card { padding:26px; } }
